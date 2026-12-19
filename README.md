@@ -59,6 +59,16 @@ These differ from Table I of the paper. The paper's confusion matrix (Table II) 
 | ![](figures/05_balanced_vs_real.png) | ![](figures/06_confusion_matrix.png) |
 | ![](figures/07_savings_vs_alerts.png) | ![](figures/08_feature_importance.png) |
 
+## Figures from the 2019 paper, recreated
+
+The six figures of the published paper, regenerated from the data with `scripts/make_paper_figures.py` (Fig. 2 is a redrawn diagram). They use the 2019 setup: a balanced sample of all 492 frauds plus 492 random legitimate transactions.
+
+| | |
+|---|---|
+| ![](figures/paper2019/fig1_class_share.png) **Fig. 1** Class share. A donut replaces the original pie; the 0.17% fraud slice is too thin to see, so the share is printed in the centre. | ![](figures/paper2019/fig2_system_progress.svg) **Fig. 2** System progress: the 2019 workflow. |
+| ![](figures/paper2019/fig3_heatmap.png) **Fig. 3** Correlation heatmap for the full data and the balanced sample. The paper notes that imbalance hides correlation with Class; the two panels show it. | ![](figures/paper2019/fig4_tsne.png) **Fig. 4** t-SNE of the balanced sample: fraud forms separate clusters, with some overlap. |
+| ![](figures/paper2019/fig5_algorithm_comparison.png) **Fig. 5** ROC-AUC across 10 folds for the seven classifiers (GB stands in for XGBoost). | ![](figures/paper2019/fig6_decision_tree.png) **Fig. 6** Decision visualisation: a depth-2 tree. V14 is the first split, as in the paper. |
+
 ## Run it yourself
 
 ```bash
@@ -68,6 +78,7 @@ pip install -r requirements.txt
 # download creditcard.csv into data/ (see data/README.md)
 python scripts/run_experiments.py   # about 2 minutes on a 2-core laptop
 python scripts/make_figures.py
+python scripts/make_paper_figures.py   # the 2019 paper's figures
 ```
 
 `notebooks/01_walkthrough.ipynb` steps through the analysis. `notebooks/02_xgboost.ipynb` adds the real XGBoost model (it needs `pip install xgboost`).
@@ -78,7 +89,7 @@ python scripts/make_figures.py
 src/fraud/       data loading, time split, models, metrics
 scripts/         run_experiments.py, make_figures.py
 results/         metrics.json, part_a_2019_replication.csv, feature_importance.csv
-figures/         every figure above
+figures/         2026 figures; figures/paper2019/ holds the recreated 2019 figures
 notebooks/       walkthrough and XGBoost
 docs/            method steps, notes on the 2019 paper
 ```

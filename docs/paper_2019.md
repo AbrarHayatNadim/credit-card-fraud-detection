@@ -22,6 +22,18 @@ Nadim, Sayem, Mutsuddy and Chowdhury, "Analysis of Machine Learning Techniques f
 
 The abstract describes four classifiers and the text says "six", while seven appear in Table I. The re-run uses all seven.
 
+## Figures
+
+All six figures are recreated in `figures/paper2019/` by `scripts/make_paper_figures.py`. Changes from the originals:
+- **Fig. 1:** a donut with the percentage printed, instead of a pie whose 0.17% slice is invisible.
+- **Fig. 3:** two panels (full and balanced data) so the effect of imbalance on correlation can be seen.
+- **Fig. 5:** box plots of ROC-AUC over 10 folds, as in the paper, with gradient boosting standing in for XGBoost.
+- **Fig. 6:** a depth-2 tree; the first split is on V14, matching the paper.
+
+## Outlier removal
+
+The paper removed outliers beyond 2.5 × IQR on strongly correlated features before evaluation. The re-run does not. Removing hard cases from the evaluation data makes results look better than they would be on new transactions, and real fraud often *is* the outlier.
+
 ## Why the numbers differ from Table I
 
 Some of the paper's figures are not internally consistent. For example, CART is listed with accuracy 0.586 but sensitivity 0.885, specificity 0.91 and precision 0.94: with these, accuracy should be close to 0.9. The undersampling seed, fold count and outlier-removal details were not reported. Section A of the README therefore re-runs the *design* rather than trying to match every value.
