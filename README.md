@@ -1,6 +1,6 @@
 # Credit card fraud detection: 2019 study and 2026 re-implementation
 
-**Abrar Hayat Nadim** · [Website](https://abrarhayatnadim.github.io/research/credit-card-fraud/) · [LinkedIn](https://www.linkedin.com/in/abrarhayatnadim/)
+**Abrar Hayat Nadim** · [Project page](https://abrarhayatnadim.github.io/research/credit-card-fraud/) · [Slides (PDF)](docs/slides.pdf) · [LinkedIn](https://www.linkedin.com/in/abrarhayatnadim/)
 
 This repository accompanies my first-author paper and revisits it with a stricter evaluation:
 
