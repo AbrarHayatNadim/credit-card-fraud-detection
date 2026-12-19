@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Pipeline: raw transactions, feature preparation, time-ordered split, three models, threshold chosen on validation, one final test">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5668"/></marker>
+  </defs>
+  <rect width="1200" height="300" fill="#ffffff"/>
+  <g font-size="15" fill="#16202e">
+    <g transform="translate(10,40)">
+      <rect width="170" height="150" rx="10" fill="#e8f1f8" stroke="#1f5f8b"/>
+      <text x="85" y="30" text-anchor="middle" font-weight="700">1. Raw data</text>
+      <text x="85" y="62" text-anchor="middle" font-size="13">284,807 card</text>
+      <text x="85" y="80" text-anchor="middle" font-size="13">transactions</text>
+      <text x="85" y="104" text-anchor="middle" font-size="13">492 fraud (0.17%)</text>
+      <text x="85" y="128" text-anchor="middle" font-size="13">V1–V28, Time, Amount</text>
+    </g>
+    <g transform="translate(212,40)">
+      <rect width="170" height="150" rx="10" fill="#e8f1f8" stroke="#1f5f8b"/>
+      <text x="85" y="30" text-anchor="middle" font-weight="700">2. Features</text>
+      <text x="85" y="62" text-anchor="middle" font-size="13">log(1 + Amount)</text>
+      <text x="85" y="86" text-anchor="middle" font-size="13">hour of day</text>
+      <text x="85" y="110" text-anchor="middle" font-size="13">28 PCA components</text>
+      <text x="85" y="128" text-anchor="middle" font-size="13">kept as released</text>
+    </g>
+    <g transform="translate(414,40)">
+      <rect width="170" height="150" rx="10" fill="#e8f1f8" stroke="#1f5f8b"/>
+      <text x="85" y="30" text-anchor="middle" font-weight="700">3. Time split</text>
+      <text x="85" y="62" text-anchor="middle" font-size="13">train: first 70%</text>
+      <text x="85" y="86" text-anchor="middle" font-size="13">validation: next 10%</text>
+      <text x="85" y="110" text-anchor="middle" font-size="13">test: last 20%</text>
+      <text x="85" y="128" text-anchor="middle" font-size="13">(no peeking ahead)</text>
+    </g>
+    <g transform="translate(616,40)">
+      <rect width="170" height="150" rx="10" fill="#e8f1f8" stroke="#1f5f8b"/>
+      <text x="85" y="30" text-anchor="middle" font-weight="700">4. Models</text>
+      <text x="85" y="62" text-anchor="middle" font-size="13">logistic regression</text>
+      <text x="85" y="86" text-anchor="middle" font-size="13">random forest</text>
+      <text x="85" y="110" text-anchor="middle" font-size="13">gradient boosting</text>
+      <text x="85" y="128" text-anchor="middle" font-size="13">class-weighted</text>
+    </g>
+    <g transform="translate(818,40)">
+      <rect width="170" height="150" rx="10" fill="#e8f1f8" stroke="#1f5f8b"/>
+      <text x="85" y="30" text-anchor="middle" font-weight="700">5. Threshold</text>
+      <text x="85" y="62" text-anchor="middle" font-size="13">chosen on validation</text>
+      <text x="85" y="86" text-anchor="middle" font-size="13">to maximise</text>
+      <text x="85" y="110" text-anchor="middle" font-size="13">net savings</text>
+      <text x="85" y="128" text-anchor="middle" font-size="13">($5 per alert)</text>
+    </g>
+    <g transform="translate(1020,40)">
+      <rect width="170" height="150" rx="10" fill="#1f5f8b"/>
+      <text x="85" y="30" text-anchor="middle" font-weight="700" fill="#ffffff">6. Test once</text>
+      <text x="85" y="62" text-anchor="middle" font-size="13" fill="#ffffff">PR-AUC with 95% CI</text>
+      <text x="85" y="86" text-anchor="middle" font-size="13" fill="#ffffff">precision, recall</text>
+      <text x="85" y="110" text-anchor="middle" font-size="13" fill="#ffffff">alerts, savings</text>
+      <text x="85" y="128" text-anchor="middle" font-size="13" fill="#ffffff">feature importance</text>
+    </g>
+  </g>
+  <g stroke="#4a5668" stroke-width="2" marker-end="url(#a)">
+    <line x1="182" y1="115" x2="208" y2="115"/>
+    <line x1="384" y1="115" x2="410" y2="115"/>
+    <line x1="586" y1="115" x2="612" y2="115"/>
+    <line x1="788" y1="115" x2="814" y2="115"/>
+    <line x1="990" y1="115" x2="1016" y2="115"/>
+  </g>
+  <text x="10" y="240" font-size="14" fill="#4a5668">Fraud is always the positive class. The 2019 setup (balanced undersampling, 10-fold CV, seven classifiers) is re-run separately for comparison.</text>
+  <text x="10" y="264" font-size="14" fill="#4a5668">Code: github.com/AbrarHayatNadim/credit-card-fraud-detection</text>
+</svg>
